@@ -1,0 +1,79 @@
+/* Momentum Sandbox — presentation only. All art is drawn by game.js on canvas. */
+* { box-sizing: border-box; }
+html, body {
+  margin: 0; padding: 0; min-height: 100%;
+  background: #101c2e;
+  color: #eaf2ff;
+  font-family: "Segoe UI", Verdana, sans-serif;
+}
+#wrap {
+  min-height: 100%;
+  display: flex; flex-direction: column;
+  align-items: center; gap: 8px; padding: 12px;
+}
+header { text-align: center; }
+header h1 {
+  margin: 0; font-size: 30px; letter-spacing: 0.22em;
+  color: #ffd166;
+  text-shadow: 0 2px 0 #7a4a00, 0 0 24px rgba(255, 209, 102, 0.35);
+}
+header .tag { margin: 2px 0 0; font-size: 13px; color: #9db8d8; }
+#toolbar, #presets {
+  display: flex; flex-wrap: wrap; gap: 8px;
+  align-items: center; justify-content: center;
+  width: min(1280px, 96vw);
+}
+.group {
+  display: flex; flex-wrap: wrap; gap: 6px;
+  align-items: center;
+  background: #1a2c44; border: 1px solid #2c4565;
+  border-radius: 10px; padding: 6px 8px;
+}
+button {
+  font: inherit; font-size: 13px; color: #eaf2ff;
+  background: #24405f; border: 1px solid #3a5a80;
+  border-radius: 8px; padding: 7px 11px; cursor: pointer;
+}
+button:hover { background: #2f5378; }
+button:active { background: #3a6591; }
+.tool.active {
+  background: #ffd166; color: #3a2a00; border-color: #ffd166;
+  font-weight: bold;
+}
+.sliders label { font-size: 13px; color: #c9d9ec; display: flex; gap: 6px; align-items: center; }
+.sliders input[type="range"] { width: 110px; accent-color: #ffd166; }
+.sliders span { min-width: 44px; font-variant-numeric: tabular-nums; }
+#presets button { background: #17351f; border-color: #2f6b3f; }
+#presets button:hover { background: #1f4a2a; }
+.presets-label { font-size: 13px; color: #9db8d8; }
+#hud {
+  display: flex; flex-wrap: wrap; gap: 8px;
+  align-items: center; justify-content: center;
+  width: min(1280px, 96vw);
+}
+.stat {
+  background: #1a2c44; border: 1px solid #2c4565; border-radius: 8px;
+  padding: 5px 12px; font-size: 14px;
+  display: flex; gap: 8px; align-items: baseline;
+}
+.stat .k { color: #9db8d8; font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; }
+.stat .v { font-weight: bold; font-variant-numeric: tabular-nums; color: #ffd166; }
+#banner {
+  font-size: 16px; font-weight: bold; color: #ffd166;
+  min-height: 22px; text-shadow: 0 0 14px rgba(255, 209, 102, 0.5);
+}
+#game {
+  width: min(1280px, 96vw, 150vh);
+  height: auto; aspect-ratio: 16 / 9;
+  display: block;
+  border: 2px solid #3a5a80;
+  border-radius: 12px;
+  background: #87b5e0;
+  box-shadow: 0 0 48px rgba(90, 160, 255, 0.25);
+  cursor: crosshair;
+  touch-action: none;
+}
+#hint {
+  font-size: 13px; color: #9db8d8; text-align: center;
+  max-width: min(1280px, 96vw);
+}

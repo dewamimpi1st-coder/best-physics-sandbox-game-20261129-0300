@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Momentum Sandbox — a physics playground</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="wrap">
+  <header>
+    <h1>MOMENTUM SANDBOX</h1>
+    <p class="tag">Drop it. Stack it. Knock it down. A tiny physics playground that runs entirely in your browser.</p>
+  </header>
+
+  <div id="toolbar">
+    <div class="group" id="tools" role="toolbar" aria-label="Tools">
+      <button data-tool="ball" class="tool active" title="Spawn a ball (1)">&#9679; Ball</button>
+      <button data-tool="bouncy" class="tool" title="Spawn a super-bouncy ball (2)">&#9679; Bouncy</button>
+      <button data-tool="box" class="tool" title="Spawn a wooden box (3)">&#9632; Box</button>
+      <button data-tool="plank" class="tool" title="Spawn a long plank (4)">&#9644; Plank</button>
+      <button data-tool="star" class="tool" title="Place a golden star target (5)">&#9733; Star</button>
+      <button data-tool="wall" class="tool" title="Place a static stone block (6)">&#9638; Wall</button>
+      <button data-tool="grab" class="tool" title="Grab and throw bodies (7)">&#9995; Grab</button>
+      <button data-tool="erase" class="tool" title="Erase bodies (8)">&#10005; Erase</button>
+    </div>
+    <div class="group sliders">
+      <label>Gravity <input id="gravity" type="range" min="0" max="2000" step="20" value="980"> <span id="gravityVal">980</span></label>
+      <label>Slow-mo <input id="timescale" type="range" min="25" max="100" step="5" value="100"> <span id="timescaleVal">1.00&times;</span></label>
+    </div>
+    <div class="group">
+      <button id="pauseBtn" title="Pause / resume (Space)">&#10074;&#10074; Pause</button>
+      <button id="resetBtn" title="Back to the starter scene (R)">&#8635; Reset</button>
+      <button id="clearBtn" title="Remove every body (C)">&#128465; Clear</button>
+    </div>
+  </div>
+
+  <div id="presets">
+    <span class="presets-label">Build a scene:</span>
+    <button data-preset="tower">Tower</button>
+    <button data-preset="pyramid">Pyramid</button>
+    <button data-preset="domino">Domino Run</button>
+    <button data-preset="wrecking">Wrecking Ball</button>
+    <button data-preset="rain">Ball Rain</button>
+  </div>
+
+  <div id="hud">
+    <div class="stat"><span class="k">Score</span><span class="v" id="score">0</span></div>
+    <div class="stat"><span class="k">Best</span><span class="v" id="best">0</span></div>
+    <div class="stat"><span class="k">Combo</span><span class="v" id="combo">&times;1</span></div>
+    <div class="stat"><span class="k">Stars</span><span class="v" id="stars">&#9733; 0 / 5</span></div>
+    <div class="stat"><span class="k">Bodies</span><span class="v" id="bodies">0</span></div>
+    <div class="stat"><span class="k">FPS</span><span class="v" id="fps">60</span></div>
+    <div id="banner" aria-live="polite"></div>
+  </div>
+
+  <canvas id="game" width="1280" height="720"></canvas>
+
+  <div id="hint">Click the sand to spawn &middot; drag with Grab to throw &middot; knock every golden star off its perch to clear the sandbox &middot; keys 1&ndash;8 switch tools, Space pauses, R resets, C clears.</div>
+</div>
+<script src="game.js"></script>
+</body>
+</html>
